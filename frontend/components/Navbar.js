@@ -10,10 +10,9 @@ export default function Navbar() {
   const router = useRouter();
 
   const tabClass = (href) =>
-    `flex-1 text-center py-3 text-sm font-medium border-b-4 transition ${
-      pathname.startsWith(href)
-        ? "border-white text-white"
-        : "border-transparent text-green-100 hover:text-white"
+    `flex-1 text-center py-3 text-sm font-medium border-b-4 transition ${pathname.startsWith(href)
+      ? "border-white text-white"
+      : "border-transparent text-green-100 hover:text-white"
     }`;
 
   return (
@@ -38,6 +37,9 @@ export default function Navbar() {
         </Link>
         <Link href="/customers" className={tabClass("/customers")}>
           Customers
+        </Link>
+        <Link href="/profile" className={tabClass("/profile")}>
+          Profile
         </Link>
       </nav>
     </header>

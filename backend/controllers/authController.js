@@ -91,3 +91,31 @@ exports.login = async (req, res) => {
 exports.getMe = async (req, res) => {
   res.json({ user: req.user });
 };
+
+// PUT /api/auth/profile  (protected)
+exports.updateProfile = async (req, res) => {
+  try {
+    const { shopName, upiId } = req.body;
+
+    if (!shopName || !shopName.trim()) {
+      return res.status(400).json({ message: "Shop name is required" });
+    }
+
+    const user = await User.findById(req.user._id);
+    user.shopName = shopName.trim();
+    user.upiId = (upiId || "").trim();
+    await user.save();
+
+    res.json({
+      user: {
+        id: user._id,
+        shopName: user.shopName,
+        email: user.email,
+        upiId: user.upiId,
+      },
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+};

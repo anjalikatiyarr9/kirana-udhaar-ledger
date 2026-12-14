@@ -28,6 +28,11 @@ export default function CustomerDetailPage() {
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  const [editing, setEditing] = useState(false);
+  const [editForm, setEditForm] = useState({ name: "", phone: "" });
+  const [editError, setEditError] = useState("");
+  const [editSubmitting, setEditSubmitting] = useState(false);
+
   const loadData = useCallback(async () => {
     try {
       const [customerData, transactionData] = await Promise.all([
@@ -49,6 +54,7 @@ export default function CustomerDetailPage() {
   }, [ready, loadData]);
 
   const openForm = (type) => {
+    setEditing(false);
     setFormType(type);
     setAmount("");
     setNote("");
@@ -101,6 +107,31 @@ export default function CustomerDetailPage() {
     }
   };
 
+  const startEdit = () => {
+    setEditForm({ name: customer.name, phone: customer.phone });
+    setEditError("");
+    setFormType(null);
+    setEditing(true);
+  };
+
+  const handleEditSubmit = async (e) => {
+    e.preventDefault();
+    setEditError("");
+    setEditSubmitting(true);
+    try {
+      await apiFetch(`/api/customers/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(editForm),
+      });
+      setEditing(false);
+      await loadData();
+    } catch (err) {
+      setEditError(err.message);
+    } finally {
+      setEditSubmitting(false);
+    }
+  };
+
   if (!ready || loading) {
     return <p className="p-6 text-center">Loading...</p>;
   }
@@ -142,10 +173,10 @@ export default function CustomerDetailPage() {
               </p>
               <p
                 className={`text-3xl font-bold ${customer.balance > 0
-                    ? "text-red-600"
-                    : customer.balance < 0
-                      ? "text-green-600"
-                      : "text-gray-700"
+                  ? "text-red-600"
+                  : customer.balance < 0
+                    ? "text-green-600"
+                    : "text-gray-700"
                   }`}
               >
                 {formatMoney(Math.abs(customer.balance))}
@@ -189,12 +220,20 @@ export default function CustomerDetailPage() {
             )}
           </div>
 
-          <button
-            onClick={handleDeleteCustomer}
-            className="text-xs text-gray-400 hover:text-red-600"
-          >
-            Delete customer
-          </button>
+          <div className="flex items-center gap-4">
+            <button
+              onClick={startEdit}
+              className="text-sm font-medium text-green-700 hover:underline"
+            >
+              Edit details
+            </button>
+            <button
+              onClick={handleDeleteCustomer}
+              className="text-xs text-gray-400 hover:text-red-600"
+            >
+              Delete customer
+            </button>
+          </div>
         </section>
 
         {formType && (
@@ -251,6 +290,56 @@ export default function CustomerDetailPage() {
               <button
                 type="button"
                 onClick={() => setFormType(null)}
+                className="bg-gray-200 text-gray-900 px-6 py-2.5 rounded-xl hover:bg-gray-300"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        )}
+
+        {editing && (
+          <form
+            onSubmit={handleEditSubmit}
+            className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-green-100 space-y-4"
+          >
+            <h2 className="font-semibold text-lg">Edit customer</h2>
+
+            {editError && (
+              <p className="bg-red-100 text-red-700 p-2 rounded text-sm">
+                {editError}
+              </p>
+            )}
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <input
+                placeholder="Customer name"
+                value={editForm.name}
+                onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                className={inputClass}
+                required
+              />
+              <input
+                type="tel"
+                placeholder="Phone number"
+                value={editForm.phone}
+                onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
+                className={inputClass}
+                required
+              />
+            </div>
+
+            <div className="flex gap-2">
+              <button
+                type="submit"
+                disabled={editSubmitting}
+                className="bg-green-600 text-white px-6 py-2.5 rounded-xl hover:bg-green-700 disabled:opacity-50"
+              >
+                {editSubmitting ? "Saving..." : "Save changes"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setEditing(false)}
                 className="bg-gray-200 text-gray-900 px-6 py-2.5 rounded-xl hover:bg-gray-300"
               >
                 Cancel

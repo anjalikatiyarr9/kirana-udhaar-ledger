@@ -22,6 +22,11 @@ export default function CustomersPage() {
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  const [editing, setEditing] = useState(false);
+  const [editForm, setEditForm] = useState({ name: "", phone: "" });
+  const [editError, setEditError] = useState("");
+  const [editSubmitting, setEditSubmitting] = useState(false);
+
   const loadCustomers = useCallback(async () => {
     try {
       const data = await apiFetch("/api/customers");
@@ -96,23 +101,23 @@ export default function CustomersPage() {
               </p>
             )}
             <div className="grid gap-3 sm:grid-cols-2">
-            <input
-              name="name"
-              placeholder="Customer name"
-              value={form.name}
-              onChange={handleChange}
-              className={inputClass}
-              required
-            />
-            <input
-              name="phone"
-              type="tel"
-              placeholder="Phone number"
-              value={form.phone}
-              onChange={handleChange}
-              className={inputClass}
-              required
-            />
+              <input
+                name="name"
+                placeholder="Customer name"
+                value={form.name}
+                onChange={handleChange}
+                className={inputClass}
+                required
+              />
+              <input
+                name="phone"
+                type="tel"
+                placeholder="Phone number"
+                value={form.phone}
+                onChange={handleChange}
+                className={inputClass}
+                required
+              />
             </div>
             <button
               type="submit"

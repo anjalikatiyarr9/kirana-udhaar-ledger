@@ -47,8 +47,16 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const updateProfile = async (form) => {
+  const data = await apiFetch("/api/auth/profile", {
+    method: "PUT",
+    body: JSON.stringify(form),
+  });
+  setUser(data.user);
+};
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, signup, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, signup, logout , updateProfile }}>
       {children}
     </AuthContext.Provider>
   );
