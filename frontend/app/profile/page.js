@@ -51,7 +51,7 @@ export default function ProfilePage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-5xl mx-auto p-4 sm:p-6">
+      <main className="md:ml-60 pb-24 md:pb-6 p-4 sm:p-6">
         <form
           onSubmit={handleSubmit}
           className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-green-100 space-y-4 max-w-xl"

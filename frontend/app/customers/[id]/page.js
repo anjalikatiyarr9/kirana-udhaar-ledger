@@ -140,7 +140,7 @@ export default function CustomerDetailPage() {
     return (
       <>
         <Navbar />
-        <main className="max-w-5xl mx-auto p-4 space-y-3">
+        <main className="md:ml-60 pb-24 md:pb-6 p-4 space-y-3">
           <p className="bg-red-100 text-red-700 p-2 rounded text-sm">
             {error || "Customer not found"}
           </p>
@@ -155,7 +155,7 @@ export default function CustomerDetailPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
+      <main className="md:ml-60 pb-24 md:pb-6 p-4 sm:p-6 space-y-5">
         <Link href="/customers" className="text-sm font-medium text-green-700">
           ← All customers
         </Link>

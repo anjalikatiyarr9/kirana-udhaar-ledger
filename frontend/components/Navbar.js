@@ -4,44 +4,89 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
+const links = [
+  { href: "/dashboard", label: "Dashboard", icon: "▦" },
+  { href: "/customers", label: "Customers", icon: "☰" },
+  { href: "/profile", label: "Profile", icon: "⚙" },
+];
+
 export default function Navbar() {
   const { user, logout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
 
-  const tabClass = (href) =>
-    `flex-1 text-center py-3 text-sm font-medium border-b-4 transition ${pathname.startsWith(href)
-      ? "border-white text-white"
-      : "border-transparent text-green-100 hover:text-white"
-    }`;
+  const handleLogout = () => {
+    logout();
+    router.replace("/login");
+  };
+
+  const isActive = (href) => pathname.startsWith(href);
 
   return (
-    <header className="bg-green-700 sticky top-0 z-10 shadow-md">
-      <div className="max-w-5xl mx-auto px-4 pt-4 pb-3 relative flex items-center justify-center">
-        <span className="font-bold text-2xl text-white truncate max-w-[60%]">
-          {user?.shopName}
-        </span>
+    <>
+      {/* Desktop sidebar */}
+      <aside className="hidden md:flex fixed inset-y-0 left-0 w-60 flex-col bg-white border-r border-gray-200 p-4">
+        <div className="flex items-center gap-3 mb-8 px-2">
+          <div className="h-10 w-10 shrink-0 rounded-xl bg-green-600 text-white font-bold flex items-center justify-center">
+            ₹
+          </div>
+          <div className="min-w-0">
+            <p className="font-bold truncate">{user?.shopName}</p>
+            <p className="text-xs text-gray-500">Udhaar Ledger</p>
+          </div>
+        </div>
+
+        <nav className="space-y-1 flex-1">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium ${
+                isActive(l.href)
+                  ? "bg-green-100 text-green-800"
+                  : "text-gray-600 hover:bg-gray-100"
+              }`}
+            >
+              <span className="w-5 text-center">{l.icon}</span>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
         <button
-          onClick={() => {
-            logout();
-            router.replace("/login");
-          }}
-          className="absolute right-4 text-sm text-white bg-white/20 rounded-lg px-3 py-1.5 hover:bg-white/30"
+          onClick={handleLogout}
+          className="text-sm text-gray-600 border border-gray-200 rounded-xl px-3 py-2.5 hover:bg-gray-100"
         >
           Log out
         </button>
-      </div>
-      <nav className="max-w-5xl mx-auto px-4 flex">
-        <Link href="/dashboard" className={tabClass("/dashboard")}>
-          Dashboard
-        </Link>
-        <Link href="/customers" className={tabClass("/customers")}>
-          Customers
-        </Link>
-        <Link href="/profile" className={tabClass("/profile")}>
-          Profile
-        </Link>
+      </aside>
+
+      {/* Mobile top bar */}
+      <header className="md:hidden sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+        <span className="font-bold text-lg truncate">{user?.shopName}</span>
+        <button
+          onClick={handleLogout}
+          className="text-sm text-gray-600 border border-gray-200 rounded-lg px-3 py-1.5"
+        >
+          Log out
+        </button>
+      </header>
+
+      {/* Mobile bottom tabs */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-10 bg-white border-t border-gray-200 flex">
+        {links.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className={`flex-1 flex flex-col items-center py-2 text-xs font-medium ${
+              isActive(l.href) ? "text-green-700" : "text-gray-500"
+            }`}
+          >
+            <span className="text-lg leading-none">{l.icon}</span>
+            {l.label}
+          </Link>
+        ))}
       </nav>
-    </header>
+    </>
   );
 }

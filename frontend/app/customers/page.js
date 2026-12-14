@@ -22,10 +22,6 @@ export default function CustomersPage() {
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const [editing, setEditing] = useState(false);
-  const [editForm, setEditForm] = useState({ name: "", phone: "" });
-  const [editError, setEditError] = useState("");
-  const [editSubmitting, setEditSubmitting] = useState(false);
 
   const loadCustomers = useCallback(async () => {
     try {
@@ -79,7 +75,7 @@ export default function CustomersPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-5xl mx-auto p-4 space-y-4">
+      <main className="md:ml-60 pb-24 md:pb-6 p-4 space-y-4">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-bold">Customers</h1>
           <button

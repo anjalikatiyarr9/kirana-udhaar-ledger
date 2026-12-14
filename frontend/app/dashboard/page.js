@@ -31,7 +31,7 @@ export default function DashboardPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-5xl mx-auto p-4 space-y-4">
+      <main className="md:ml-60 pb-24 md:pb-6 p-4 space-y-4">
         <h1 className="text-xl font-bold">Dashboard</h1>
 
         {error && (
